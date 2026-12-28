@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Me Samedy | Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   /* Change these colors to restyle the whole page */
   :root { color-scheme: light dark; --bg: #f3f6fb; --text: #172033; --accent: #2449c7; --on-accent: #ffffff; }
@@ -17,20 +18,55 @@
   h2 { margin-top: 3rem; border-bottom: 3px solid var(--accent); }
   a { color: var(--accent); }
   .button { display: inline-block; background: var(--accent); color: var(--on-accent); padding: .6rem 1.2rem; border-radius: .4rem; text-decoration: none; }
-  /* Gradient on the name when you point at it (or press it on a phone) */
-  h1 { width: fit-content; padding-bottom: .1em; background-image: linear-gradient(90deg, #2563eb, #9333ea, #db2777); -webkit-background-clip: text; background-clip: text; transition: color .4s; }
-  h1:hover, h1:active { color: transparent; }
   #game { width: 100%; border: 4px solid #5b3a21; image-rendering: pixelated; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; }
   .game-title { font-family: 'Press Start 2P', monospace; font-size: 1rem; color: #3f8f2f; border-color: #5b3a21; }
+
+  /* Friendly blog style: rounded font, sky header, soft cards */
+  :root { --bg: #ffffff; --text: #222a3a; --accent: #3b47e0; --pop: #e0246f; --card: #f2f5fc; --sky1: #bfe0ff; --sky2: #e9f4ff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11151c; --text: #e6e9f0; --accent: #9aa6ff; --pop: #ff6ba8; --card: #1b212c; --sky1: #1d2b53; --sky2: #2a3d6b; --on-accent: #11151c; }
+  }
+  body { font-family: 'Nunito', system-ui, sans-serif; }
+  header { background: linear-gradient(var(--sky1), var(--sky2)); position: relative; padding-bottom: 3rem; }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 44px;
+    background: radial-gradient(circle at 30px 44px, var(--bg) 34px, transparent 35px) 0 0 / 60px 44px; }
+  .wrap { max-width: 42rem; margin: auto; padding: 1.5rem; }
+  h1, h2, h3 { font-weight: 900; }
+  h1 { line-height: 1.2; }
+  h2:not(.game-title) { color: var(--accent); border: 0; font-size: 1.7rem; }
+  .role { font-size: 1.35rem; font-weight: 700; color: var(--pop); }
+  .button { border-radius: 2rem; font-weight: 700; padding: .7rem 1.5rem; transition: transform .3s cubic-bezier(.3, 2, .5, 1); }
+  .button:hover, .button:focus-visible { transform: translateY(-4px) scale(1.04); }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+  li, .card { background: var(--card); border-radius: .8rem; padding: .6rem 1rem; }
+  .card a { font-weight: 700; }
+  .game-title + p { font-family: system-ui, sans-serif; }
+  @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+  .avatar { display: block; width: clamp(110px, 30vw, 160px); margin-top: 1rem; animation: float 4s ease-in-out infinite; }
+  .avatar + h1 { margin-top: 1rem; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .avatar { animation: none; } }
 </style>
 </head>
 <body>
-<main>
- <h1>Me Samedy</h1>
+<header>
+ <div class="wrap">
+  <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Cartoon avatar">
+    <circle cx="60" cy="60" r="58" fill="#ffd66b"/>
+    <path d="M22 108Q28 82 60 82T98 108Q82 118 60 118T22 108Z" fill="#3b47e0"/>
+    <circle cx="60" cy="56" r="32" fill="#e8b48a"/>
+    <path d="M27 54Q22 18 60 18Q98 18 93 54Q84 36 68 34Q50 48 27 54Z" fill="#2b2230"/>
+    <g fill="#fff"><circle cx="48" cy="58" r="8"/><circle cx="72" cy="58" r="8"/></g>
+    <g class="pupils" fill="#2b2230"><circle cx="48" cy="58" r="4"/><circle cx="72" cy="58" r="4"/></g>
+    <path d="M49 72Q60 81 71 72" fill="none" stroke="#2b2230" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <h1>Me Samedy</h1>
   <p class="role">C# and VB.NET system developer</p>
   <p>I build systems and tools that support business operations, and I design and maintain SQL Server databases to keep data accurate and fast.</p>
   <a class="button" href="mailto:samedyme81@gmail.com">Email me</a>
-
+ </div>
+</header>
+<main>
   <h2 class="game-title">Mini game: Block Jump</h2>
   <p>Tap the game, or click it and press Space, to jump over blocks and slimes. Collect diamonds for 5 points, and stay low under birds.</p>
   <canvas id="game" width="600" height="200" tabindex="0" aria-label="Block Jump game. Press Space to jump."></canvas>
@@ -44,7 +80,7 @@
   </ul>
 
   <h2>Contact</h2>
-  <p>Email: <a href="mailto:samedyme81@gmail.com">samedyme81@gmail.com</a><br>
+  <p class="card">Email: <a href="mailto:samedyme81@gmail.com">samedyme81@gmail.com</a><br>
   GitHub: <a href="https://github.com/samedyme81">samedyme81</a></p>
 </main>
 <script>
@@ -175,6 +211,21 @@
 
   reset();
   requestAnimationFrame(loop);
+</script>
+<script>
+  // The avatar's eyes follow the mouse or finger
+  const avatar = document.querySelector('.avatar');
+  const pupils = document.querySelector('.pupils');
+  function look(e) {
+    const box = avatar.getBoundingClientRect();
+    const dx = e.clientX - (box.left + box.width / 2);
+    const dy = e.clientY - (box.top + box.height / 2);
+    const reach = Math.min(Math.hypot(dx, dy) / 40, 3.5);
+    const angle = Math.atan2(dy, dx);
+    pupils.setAttribute('transform', `translate(${Math.cos(angle) * reach} ${Math.sin(angle) * reach})`);
+  }
+  addEventListener('pointermove', look);
+  addEventListener('pointerdown', look);
 </script>
 </body>
 </html>
