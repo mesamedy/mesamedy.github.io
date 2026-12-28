@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Me Samedy | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   /* Change these colors to restyle the whole page */
   :root { color-scheme: light dark; --bg: #f3f6fb; --text: #172033; --accent: #2449c7; --on-accent: #ffffff; }
@@ -19,6 +20,8 @@
   /* Gradient on the name when you point at it (or press it on a phone) */
   h1 { width: fit-content; padding-bottom: .1em; background-image: linear-gradient(90deg, #2563eb, #9333ea, #db2777); -webkit-background-clip: text; background-clip: text; transition: color .4s; }
   h1:hover, h1:active { color: transparent; }
+  #game { width: 100%; border: 4px solid #5b3a21; image-rendering: pixelated; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .game-title { font-family: 'Press Start 2P', monospace; font-size: 1rem; color: #3f8f2f; border-color: #5b3a21; }
 </style>
 </head>
 <body>
@@ -28,13 +31,9 @@
   <p>I build systems and tools that support business operations, and I design and maintain SQL Server databases to keep data accurate and fast.</p>
   <a class="button" href="mailto:samedyme81@gmail.com">Email me</a>
 
-  <h2>Projects</h2>
-  <h3>Portfolio website</h3>
-  <p>This page, built with HTML and CSS. It works on phones and computers.</p>
-  <h3>To-do list</h3>
-  <p>An app for adding and checking off daily tasks, using JavaScript.</p>
-  <h3>Café menu page</h3>
-  <p>A practice menu for a small café, with a clear layout for prices.</p>
+  <h2 class="game-title">Mini game: Block Jump</h2>
+  <p>Tap the game, or click it and press Space, to jump over blocks and slimes. Collect diamonds for 5 points, and stay low under birds.</p>
+  <canvas id="game" width="600" height="200" tabindex="0" aria-label="Block Jump game. Press Space to jump."></canvas>
 
   <h2>Skills</h2>
   <ul>
@@ -48,5 +47,134 @@
   <p>Email: <a href="mailto:samedyme81@gmail.com">samedyme81@gmail.com</a><br>
   GitHub: <a href="https://github.com/samedyme81">samedyme81</a></p>
 </main>
+<script>
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const ground = 160;
+  let y, speedY, speed, score, things, travel, nextAt, best = 0, state = 'ready', last = 0, overAt = 0;
+
+  function reset() { y = 0; speedY = 0; speed = 280; score = 0; things = []; travel = 0; nextAt = 0; }
+
+  function jump() {
+    if (state !== 'playing') {
+      if (performance.now() - overAt < 500) return; // avoid instant restart
+      reset();
+      state = 'playing';
+    }
+    if (y === 0) speedY = 600;
+  }
+
+  canvas.addEventListener('pointerdown', () => { canvas.focus({ preventScroll: true }); jump(); });
+  canvas.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); if (!e.repeat) jump(); }
+  });
+
+  // Size of each object: width, height, and how far above the ground it is
+  const types = {
+    stone: { w: 30, h: 30, up: 0 },
+    wood:  { w: 24, h: 52, up: 0 },
+    slime: { w: 34, h: 22, up: 0 },
+    bird:  { w: 34, h: 18, up: 54 },
+    gem:   { w: 20, h: 20, up: 75 }
+  };
+
+  function spawn() {
+    const names = ['stone', 'wood', 'slime', 'bird'];
+    const name = names[Math.floor(Math.random() * names.length)];
+    things.push({ name, x: 600, ...types[name] });
+    const gap = speed * 0.85 + Math.random() * 180;
+    if (Math.random() < 0.5) things.push({ name: 'gem', x: 600 + gap / 2, ...types.gem });
+    nextAt = travel + gap;
+  }
+
+  function update(dt) {
+    speedY -= 1800 * dt;
+    y = Math.max(0, y + speedY * dt);
+    if (y === 0) speedY = 0;
+    travel += speed * dt;
+    speed = Math.min(speed + 5 * dt, 460);
+    if (travel >= nextAt) spawn();
+
+    for (const t of things) {
+      t.x -= speed * dt;
+      const hit = t.x < 76 && t.x + t.w > 54 && y < t.up + t.h - 4 && y + 40 > t.up + 4;
+      if (hit && t.name === 'gem') { score += 5; t.done = true; }
+      else if (hit) { state = 'over'; overAt = performance.now(); }
+      else if (t.name !== 'gem' && !t.passed && t.x + t.w < 50) { t.passed = true; score++; }
+    }
+    things = things.filter((t) => !t.done && t.x + t.w > 0);
+    best = Math.max(best, score);
+  }
+
+  function box(color, x, top, w, h) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(top), w, h);
+  }
+
+  function drawThing(t) {
+    const x = t.x, top = ground - t.up - t.h;
+    if (t.name === 'stone') {
+      box('#7d7d7d', x, top, 30, 30); box('#a3a3a3', x + 4, top + 4, 10, 8); box('#5c5c5c', x + 16, top + 16, 10, 10);
+    } else if (t.name === 'wood') {
+      box('#7a4f2a', x, top, 24, 52); box('#5b3a21', x + 6, top, 4, 52); box('#5b3a21', x + 16, top, 4, 52);
+    } else if (t.name === 'slime') {
+      box('#4caf50', x, top, 34, 22); box('#173d17', x + 6, top + 6, 6, 6); box('#173d17', x + 22, top + 6, 6, 6);
+    } else if (t.name === 'bird') {
+      box('#4a3b63', x + 6, top + 6, 24, 12); box('#4a3b63', x + 16, top, 12, 6); box('#f2a900', x, top + 8, 6, 6);
+    } else {
+      box('#1fb8c4', x + 4, top, 12, 4); box('#4ee6ee', x, top + 4, 20, 8); box('#1fb8c4', x + 4, top + 12, 12, 4); box('#1fb8c4', x + 8, top + 16, 4, 4);
+    }
+  }
+
+  function label(words, x, top, size) {
+    ctx.font = size + "px 'Press Start 2P', monospace";
+    ctx.fillStyle = '#000000';
+    ctx.fillText(words, x + 2, top + 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(words, x, top);
+  }
+
+  function draw() {
+    box('#78b7ff', 0, 0, 600, 200); // sky
+    box('#ffe66b', 40, 25, 32, 32); // sun
+    for (let i = 0; i < 3; i++) { // clouds
+      const x = 700 - ((travel * 0.2 + i * 260) % 780) - 90;
+      box('#ffffff', x, 55, 70, 16); box('#ffffff', x + 16, 43, 36, 12);
+    }
+    for (let i = 0; i < 3; i++) { // trees
+      const x = 700 - ((travel * 0.5 + i * 270) % 810) - 60;
+      box('#6b4a2f', x + 15, ground - 35, 10, 35); box('#3f8f4a', x, ground - 65, 40, 32);
+    }
+    box('#8a5a33', 0, ground, 600, 40); // dirt
+    for (let x = -(travel % 40); x < 600; x += 40) {
+      box('#5fb53f', x, ground, 40, 10); box('#4a9431', x + 20, ground, 20, 10);
+      box('#6e4526', x + 8, ground + 20, 8, 8); box('#a8744a', x + 28, ground + 30, 8, 8);
+    }
+
+    // Robot
+    const top = ground - 40 - y;
+    box('#d9dde3', 50, top, 30, 30); box('#2449c7', 66, top + 8, 8, 8);
+    box('#6b7280', 55, top + 30, 6, 10); box('#6b7280', 69, top + 30, 6, 10);
+
+    things.forEach(drawThing);
+
+    ctx.textAlign = 'right';
+    label('Score ' + score + '  Best ' + best, 585, 28, 14);
+    ctx.textAlign = 'center';
+    if (state === 'ready') label('Tap to start', 300, 100, 16);
+    if (state === 'over') label('Game over. Tap to retry', 300, 100, 16);
+  }
+
+  function loop(time) {
+    const dt = Math.min((time - last) / 1000, 0.03);
+    last = time;
+    if (state === 'playing') update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  reset();
+  requestAnimationFrame(loop);
+</script>
 </body>
 </html>
