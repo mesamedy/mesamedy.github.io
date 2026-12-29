@@ -1,231 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Me Samedy | Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Me Samedy, system developer</title>
+<meta name="claude:search" content="A one-page portfolio website for Me Samedy, a C# and VB.NET system developer, with about, services, process, projects, goals and contact sections. Minimal editorial design with thin ruled lines.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
 <style>
-  /* Change these colors to restyle the whole page */
-  :root { color-scheme: light dark; --bg: #f3f6fb; --text: #172033; --accent: #2449c7; --on-accent: #ffffff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #121a2b; --text: #e8edf7; --accent: #9db4ff; --on-accent: #121a2b; }
-  }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 1.05rem/1.6 system-ui, sans-serif; }
-  main { max-width: 42rem; margin: auto; padding: 1.5rem; }
-  h1 { font-size: clamp(2.5rem, 9vw, 4rem); line-height: 1.05; margin: 3rem 0 1rem; }
-  h2 { margin-top: 3rem; border-bottom: 3px solid var(--accent); }
-  a { color: var(--accent); }
-  .button { display: inline-block; background: var(--accent); color: var(--on-accent); padding: .6rem 1.2rem; border-radius: .4rem; text-decoration: none; }
-  #game { width: 100%; border: 4px solid #5b3a21; image-rendering: pixelated; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; }
-  .game-title { font-family: 'Press Start 2P', monospace; font-size: 1rem; color: #3f8f2f; border-color: #5b3a21; }
-
-  /* Friendly blog style: rounded font, sky header, soft cards */
-  :root { --bg: #ffffff; --text: #222a3a; --accent: #3b47e0; --pop: #e0246f; --card: #f2f5fc; --sky1: #bfe0ff; --sky2: #e9f4ff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #11151c; --text: #e6e9f0; --accent: #9aa6ff; --pop: #ff6ba8; --card: #1b212c; --sky1: #1d2b53; --sky2: #2a3d6b; --on-accent: #11151c; }
-  }
-  body { font-family: 'Nunito', system-ui, sans-serif; }
-  header { background: linear-gradient(var(--sky1), var(--sky2)); position: relative; padding-bottom: 3rem; }
-  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 44px;
-    background: radial-gradient(circle at 30px 44px, var(--bg) 34px, transparent 35px) 0 0 / 60px 44px; }
-  .wrap { max-width: 42rem; margin: auto; padding: 1.5rem; }
-  h1, h2, h3 { font-weight: 900; }
-  h1 { line-height: 1.2; }
-  h2:not(.game-title) { color: var(--accent); border: 0; font-size: 1.7rem; }
-  .role { font-size: 1.35rem; font-weight: 700; color: var(--pop); }
-  .button { border-radius: 2rem; font-weight: 700; padding: .7rem 1.5rem; transition: transform .3s cubic-bezier(.3, 2, .5, 1); }
-  .button:hover, .button:focus-visible { transform: translateY(-4px) scale(1.04); }
-  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
-  li, .card { background: var(--card); border-radius: .8rem; padding: .6rem 1rem; }
-  .card a { font-weight: 700; }
-  .game-title + p { font-family: system-ui, sans-serif; }
-  @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
-  .avatar { display: block; width: clamp(110px, 30vw, 160px); margin-top: 1rem; animation: float 4s ease-in-out infinite; }
-  .avatar + h1 { margin-top: 1rem; }
-  @keyframes float { 50% { transform: translateY(-8px); } }
-  @media (prefers-reduced-motion: reduce) { .avatar { animation: none; } }
-</style>
-</head>
-<body>
-<header>
- <div class="wrap">
-  <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Cartoon avatar">
-    <circle cx="60" cy="60" r="58" fill="#ffd66b"/>
-    <path d="M22 108Q28 82 60 82T98 108Q82 118 60 118T22 108Z" fill="#3b47e0"/>
-    <circle cx="60" cy="56" r="32" fill="#e8b48a"/>
-    <path d="M27 54Q22 18 60 18Q98 18 93 54Q84 36 68 34Q50 48 27 54Z" fill="#2b2230"/>
-    <g fill="#fff"><circle cx="48" cy="58" r="8"/><circle cx="72" cy="58" r="8"/></g>
-    <g class="pupils" fill="#2b2230"><circle cx="48" cy="58" r="4"/><circle cx="72" cy="58" r="4"/></g>
-    <path d="M49 72Q60 81 71 72" fill="none" stroke="#2b2230" stroke-width="3" stroke-linecap="round"/>
-  </svg>
-  <h1>Me Samedy</h1>
-  <p class="role">C# and VB.NET system developer</p>
-  <p>I build systems and tools that support business operations, and I design and maintain SQL Server databases to keep data accurate and fast.</p>
-  <a class="button" href="mailto:samedyme81@gmail.com">Email me</a>
- </div>
-</header>
+:root{color-scheme:light;--bg:#e4e3dd;--ink:#2a2a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#242422;--ink:#e4e3dd}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#242422;--ink:#e4e3dd}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,Helvetica,Arial,sans-serif}
+header,main{max-width:860px;margin:auto;padding:0 9%}
+header{min-height:max(620px,92vh);display:grid;grid-template-columns:3fr 2fr;grid-template-rows:11% 55% auto 1fr}
+h1{grid-area:2/1;font-size:clamp(40px,11vw,104px);letter-spacing:-.05em;line-height:1;margin:0}
+.v{grid-area:2/2/4/3;border-left:1px solid;align-self:stretch}
+.who{grid-area:3/2;border-top:1px solid;border-left:1px solid;padding:20px 0 28px 16px}
+.name{margin:0;text-transform:uppercase;letter-spacing:.5em;font-size:clamp(15px,2.6vw,24px);line-height:1.7}
+.who p{margin:12px 0 0}
+.role{grid-area:4/1/5/3;align-self:center;font-weight:700;text-transform:uppercase}
+section{display:grid;grid-template-columns:2fr 3fr;border-top:1px solid;padding:0}
+section>h2,section>div:first-child{grid-column:1;padding:40px 16px 40px 0}
+section>:not(h2):not(div:first-child){grid-column:2}
+section>div:first-child>p{display:none}
+.body{grid-column:2;grid-row:1/span 9;border-left:1px solid;padding:40px 0 40px 24px}
+h2{font-size:28px;letter-spacing:-.03em;line-height:1.15;margin:0}
+h3{margin:0;font-size:18px}
+a{color:inherit;overflow-wrap:anywhere}
+p,ul,ol{margin:0 0 16px}
+ul,ol{padding-left:20px}
+article{margin-bottom:28px}
+article p{margin:4px 0}
+@media(max-width:600px){section{display:block}section>h2,section>div:first-child{padding:32px 0 16px}.body{border:0;padding:0 0 32px}}
+#contact .body p{margin:0}
+#contact br{display:none}
+#contact .body p>*{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:18px 0;border-bottom:1px solid;text-decoration:none}
+#contact .body p>:first-child{padding-top:0}
+#contact .body p>:last-child{border:0}
+#contact b{text-transform:uppercase;letter-spacing:.2em;font-size:13px}
+#contact a:hover span{text-decoration:underline}
+</style></head><body>
+<header><h1>portfolio.</h1><div class="v"></div><div class="who"><h2 class="name">Me<br>Samedy</h2><p>2026</p></div><div class="role">Software developer</div></header>
 <main>
-  <h2 class="game-title">Mini game: Block Jump</h2>
-  <p>Tap the game, or click it and press Space, to jump over blocks and slimes. Collect diamonds for 5 points, and stay low under birds.</p>
-  <canvas id="game" width="600" height="200" tabindex="0" aria-label="Block Jump game. Press Space to jump."></canvas>
-
-  <h2>Skills</h2>
-  <ul>
-    <li>C# and VB.NET</li>
-    <li>SQL Server database design and maintenance</li>
-    <li>Business system and tool development</li>
-    <li>Git and GitHub</li>
-  </ul>
-
-  <h2>Contact</h2>
-  <p class="card">Email: <a href="mailto:samedyme81@gmail.com">samedyme81@gmail.com</a><br>
-  GitHub: <a href="https://github.com/samedyme81">samedyme81</a></p>
-</main>
-<script>
-  const canvas = document.getElementById('game');
-  const ctx = canvas.getContext('2d');
-  const ground = 160;
-  let y, speedY, speed, score, things, travel, nextAt, best = 0, state = 'ready', last = 0, overAt = 0;
-
-  function reset() { y = 0; speedY = 0; speed = 280; score = 0; things = []; travel = 0; nextAt = 0; }
-
-  function jump() {
-    if (state !== 'playing') {
-      if (performance.now() - overAt < 500) return; // avoid instant restart
-      reset();
-      state = 'playing';
-    }
-    if (y === 0) speedY = 600;
-  }
-
-  canvas.addEventListener('pointerdown', () => { canvas.focus({ preventScroll: true }); jump(); });
-  canvas.addEventListener('keydown', (e) => {
-    if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); if (!e.repeat) jump(); }
-  });
-
-  // Size of each object: width, height, and how far above the ground it is
-  const types = {
-    stone: { w: 30, h: 30, up: 0 },
-    wood:  { w: 24, h: 52, up: 0 },
-    slime: { w: 34, h: 22, up: 0 },
-    bird:  { w: 34, h: 18, up: 54 },
-    gem:   { w: 20, h: 20, up: 75 }
-  };
-
-  function spawn() {
-    const names = ['stone', 'wood', 'slime', 'bird'];
-    const name = names[Math.floor(Math.random() * names.length)];
-    things.push({ name, x: 600, ...types[name] });
-    const gap = speed * 0.85 + Math.random() * 180;
-    if (Math.random() < 0.5) things.push({ name: 'gem', x: 600 + gap / 2, ...types.gem });
-    nextAt = travel + gap;
-  }
-
-  function update(dt) {
-    speedY -= 1800 * dt;
-    y = Math.max(0, y + speedY * dt);
-    if (y === 0) speedY = 0;
-    travel += speed * dt;
-    speed = Math.min(speed + 5 * dt, 460);
-    if (travel >= nextAt) spawn();
-
-    for (const t of things) {
-      t.x -= speed * dt;
-      const hit = t.x < 76 && t.x + t.w > 54 && y < t.up + t.h - 4 && y + 40 > t.up + 4;
-      if (hit && t.name === 'gem') { score += 5; t.done = true; }
-      else if (hit) { state = 'over'; overAt = performance.now(); }
-      else if (t.name !== 'gem' && !t.passed && t.x + t.w < 50) { t.passed = true; score++; }
-    }
-    things = things.filter((t) => !t.done && t.x + t.w > 0);
-    best = Math.max(best, score);
-  }
-
-  function box(color, x, top, w, h) {
-    ctx.fillStyle = color;
-    ctx.fillRect(Math.round(x), Math.round(top), w, h);
-  }
-
-  function drawThing(t) {
-    const x = t.x, top = ground - t.up - t.h;
-    if (t.name === 'stone') {
-      box('#7d7d7d', x, top, 30, 30); box('#a3a3a3', x + 4, top + 4, 10, 8); box('#5c5c5c', x + 16, top + 16, 10, 10);
-    } else if (t.name === 'wood') {
-      box('#7a4f2a', x, top, 24, 52); box('#5b3a21', x + 6, top, 4, 52); box('#5b3a21', x + 16, top, 4, 52);
-    } else if (t.name === 'slime') {
-      box('#4caf50', x, top, 34, 22); box('#173d17', x + 6, top + 6, 6, 6); box('#173d17', x + 22, top + 6, 6, 6);
-    } else if (t.name === 'bird') {
-      box('#4a3b63', x + 6, top + 6, 24, 12); box('#4a3b63', x + 16, top, 12, 6); box('#f2a900', x, top + 8, 6, 6);
-    } else {
-      box('#1fb8c4', x + 4, top, 12, 4); box('#4ee6ee', x, top + 4, 20, 8); box('#1fb8c4', x + 4, top + 12, 12, 4); box('#1fb8c4', x + 8, top + 16, 4, 4);
-    }
-  }
-
-  function label(words, x, top, size) {
-    ctx.font = size + "px 'Press Start 2P', monospace";
-    ctx.fillStyle = '#000000';
-    ctx.fillText(words, x + 2, top + 2);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(words, x, top);
-  }
-
-  function draw() {
-    box('#78b7ff', 0, 0, 600, 200); // sky
-    box('#ffe66b', 40, 25, 32, 32); // sun
-    for (let i = 0; i < 3; i++) { // clouds
-      const x = 700 - ((travel * 0.2 + i * 260) % 780) - 90;
-      box('#ffffff', x, 55, 70, 16); box('#ffffff', x + 16, 43, 36, 12);
-    }
-    for (let i = 0; i < 3; i++) { // trees
-      const x = 700 - ((travel * 0.5 + i * 270) % 810) - 60;
-      box('#6b4a2f', x + 15, ground - 35, 10, 35); box('#3f8f4a', x, ground - 65, 40, 32);
-    }
-    box('#8a5a33', 0, ground, 600, 40); // dirt
-    for (let x = -(travel % 40); x < 600; x += 40) {
-      box('#5fb53f', x, ground, 40, 10); box('#4a9431', x + 20, ground, 20, 10);
-      box('#6e4526', x + 8, ground + 20, 8, 8); box('#a8744a', x + 28, ground + 30, 8, 8);
-    }
-
-    // Robot
-    const top = ground - 40 - y;
-    box('#d9dde3', 50, top, 30, 30); box('#2449c7', 66, top + 8, 8, 8);
-    box('#6b7280', 55, top + 30, 6, 10); box('#6b7280', 69, top + 30, 6, 10);
-
-    things.forEach(drawThing);
-
-    ctx.textAlign = 'right';
-    label('Score ' + score + '  Best ' + best, 585, 28, 14);
-    ctx.textAlign = 'center';
-    if (state === 'ready') label('Tap to start', 300, 100, 16);
-    if (state === 'over') label('Game over. Tap to retry', 300, 100, 16);
-  }
-
-  function loop(time) {
-    const dt = Math.min((time - last) / 1000, 0.03);
-    last = time;
-    if (state === 'playing') update(dt);
-    draw();
-    requestAnimationFrame(loop);
-  }
-
-  reset();
-  requestAnimationFrame(loop);
-</script>
-<script>
-  // The avatar's eyes follow the mouse or finger
-  const avatar = document.querySelector('.avatar');
-  const pupils = document.querySelector('.pupils');
-  function look(e) {
-    const box = avatar.getBoundingClientRect();
-    const dx = e.clientX - (box.left + box.width / 2);
-    const dy = e.clientY - (box.top + box.height / 2);
-    const reach = Math.min(Math.hypot(dx, dy) / 40, 3.5);
-    const angle = Math.atan2(dy, dx);
-    pupils.setAttribute('transform', `translate(${Math.cos(angle) * reach} ${Math.sin(angle) * reach})`);
-  }
-  addEventListener('pointermove', look);
-  addEventListener('pointerdown', look);
-</script>
-</body>
-</html>
+<section id="about"><h2>Who I am</h2><div class="body"><p>Motivated software developer with over 3 years of experience in VB.NET and C#, skilled in database management and automation. Passionate about creating efficient business solutions and improving user experience.</p></div></section>
+<section id="services"><h2>What I do</h2><div class="body"><p>I develop business systems and tools in C# and VB.NET, and look after the SQL Server databases behind them.</p><ul class="tiles"><li>C# and VB.NET</li><li>SQL Server and database design</li><li>Business systems</li><li>Flutter and Dart</li></ul></div></section>
+<section id="process"><h2>My process</h2><div class="body"><ol class="steps"><li><h3>Analyze</h3><p>Consultation, requirements, scope</p></li><li><h3>Planning</h3><p>Database design, tasks, tech selection</p></li><li><h3>Design</h3><p>UI review, component structure</p></li><li><h3>Develop</h3><p>Front-end, back-end, version control</p></li><li><h3>Optimize</h3><p>Test, review, refine</p></li></ol></div></section>
+<section id="projects"><h2>Projects</h2><div class="body"><article><h3>Library Management System</h3><p>A system that helps staff manage the library’s books and keep track of borrowing.</p><p><b>Role:</b> Developer</p><p><b>Tech:</b> VB.NET, SQL Server</p></article><article><h3>Le Khmer Restaurant &amp; Le Khmer Café</h3><p>A Windows Forms point-of-sale (POS) system for taking food and coffee orders and managing product stock, with bank payment integration.</p><p><b>Role:</b> Tool development, database maintenance, bank KHQR scan integration</p><p><b>Tech:</b> VB.NET, C#, SQL Server</p></article><article><h3>Loan Management System</h3><p>A Windows Forms system for issuing loans to customers, creating repayment schedules and tracking loan performance.</p><p><b>Role:</b> Tool development, database maintenance, bug fixing</p><p><b>Tech:</b> VB.NET, SQL Server</p></article><article><h3>HR System</h3><p>A Windows Forms system for storing and managing information about company staff.</p><p><b>Role:</b> Tool development, database maintenance, bug fixing</p><p><b>Tech:</b> VB.NET, SQL Server</p></article><article><h3>CBC Tool</h3><p>A tool for the monthly upload of customer loan information to Credit Bureau Cambodia (CBC), updated to support more loan products.</p><p><b>Role:</b> Performing data uploads, fixing errors, communicating with external teams</p><p><b>Tech:</b> VB.NET, SQL Server, XML responses</p></article></div></section>
+<section><h2>Where I’m going</h2><div class="body"><ul><li>Work in new environments and learn new ways to solve problems.</li><li>Build complex systems and lead larger projects.</li><li>Long term: start my own software business.</li></ul></div></section>
+<section id="contact"><h2>Let’s connect</h2><div class="body"><p><a href="mailto:samedyme81@gmail.com"><b>Email</b><span>samedyme81@gmail.com</span></a><a href="https://github.com/mesamedy"><b>GitHub</b><span>github.com/mesamedy</span></a><a href="tel:069609966"><b>Phone</b><span>+855 69 609 966</span></a><span><b>Address</b><span>Street 103, Saensokh, Phnom Penh</span></span></p></div></section>
+</main></body></html>
